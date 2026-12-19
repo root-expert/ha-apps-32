@@ -1,0 +1,6 @@
+[submodule "mosquitto/upstream"]
+	path = mosquitto/upstream
+	url = git@github.com:home-assistant/app-mosquitto.git
+[submodule "piper/upstream"]
+	path = piper/upstream
+	url = git@github.com:home-assistant/app-piper.git

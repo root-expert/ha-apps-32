@@ -1,0 +1,38 @@
+From e94aa7967f5ff4b96089c4ec2f9f14740de1ac2f Mon Sep 17 00:00:00 2001
+From: Christos Papageorgiou <christos.papageorgioy@gmail.com>
+Date: Sat, 19 Dec 2026 15:47:50 +0200
+Subject: [PATCH 1/2] fix: Use custom onnxruntime wheel
+
+---
+ piper/Dockerfile | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/piper/Dockerfile b/piper/Dockerfile
+index 3aac19f..7e027e8 100644
+--- a/piper/Dockerfile
++++ b/piper/Dockerfile
+@@ -15,6 +15,8 @@ ENV WYOMING_PIPER_VERSION=${WYOMING_PIPER_VERSION}
+ # There is no virtual environment in this image
+ ENV UV_SYSTEM_PYTHON=true
+ 
++COPY --from=ghcr.io/root-expert/onnxruntime-armv7-wheel:v1.22.0 / /tmp/wheels/
++
+ # A unique approach is taken in this image to dependency management. Different
+ # voices (th, ja) and backends (omnivoice) require large Python dependencies.
+ # Rather than making everyone pay the disk space for them, a new "pack" s6
+@@ -40,9 +42,11 @@ RUN \
+     # --no-cache: the runtime cache lives in /data and must not be seeded with
+     # build-time downloads baked into the image.
+     && uv pip install --no-cache \
++        /tmp/wheels/onnxruntime-*.whl \
+         "wyoming-piper[zeroconf,zh,web] @ https://github.com/rhasspy/wyoming-piper/archive/refs/tags/v${WYOMING_PIPER_VERSION}.tar.gz" \
+     \
+-    && rm -rf /var/lib/apt/lists/*
++    && rm -rf /var/lib/apt/lists/* \
++    && rm -rf /tmp/wheels
+ 
+ ENV ORT_DISABLE_TELEMETRY=1
+ WORKDIR /
+-- 
+2.53.0
+

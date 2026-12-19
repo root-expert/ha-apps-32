@@ -1,0 +1,36 @@
+From 6f504e53de938b4b3201824a1754a034dab22d96 Mon Sep 17 00:00:00 2001
+From: Christos Papageorgiou <christos.papageorgioy@gmail.com>
+Date: Sat, 19 Dec 2026 15:53:26 +0200
+Subject: [PATCH 2/2] fix: install packages necessary for building
+
+---
+ piper/Dockerfile | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/piper/Dockerfile b/piper/Dockerfile
+index 7e027e8..1295d93 100644
+--- a/piper/Dockerfile
++++ b/piper/Dockerfile
+@@ -33,6 +33,9 @@ RUN \
+     && apt-get install -y --no-install-recommends \
+         python3 \
+         python3-pip \
++        build-essential \
++        libpython3-dev \
++        git \
+     \
+     # Install into the system interpreter rather than a venv
+     && rm -f /usr/lib/python3*/EXTERNALLY-MANAGED \
+@@ -46,7 +49,8 @@ RUN \
+         "wyoming-piper[zeroconf,zh,web] @ https://github.com/rhasspy/wyoming-piper/archive/refs/tags/v${WYOMING_PIPER_VERSION}.tar.gz" \
+     \
+     && rm -rf /var/lib/apt/lists/* \
+-    && rm -rf /tmp/wheels
++    && rm -rf /tmp/wheels \
++    && apt-get purge -y --auto-remove build-essential libpython3-dev git
+ 
+ ENV ORT_DISABLE_TELEMETRY=1
+ WORKDIR /
+-- 
+2.53.0
+
